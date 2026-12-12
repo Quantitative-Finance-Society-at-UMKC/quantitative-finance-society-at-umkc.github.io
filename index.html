@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantitative Finance Society at UMKC | QFS</title>
+  <meta name="description" content="Official website of the Quantitative Finance Society at the University of Missouri–Kansas City (UMKC). Advancing mathematical modeling, algorithmic trading, and quantitative research." />
+
+  <!-- Google Fonts: Cormorant Garamond, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#050A18',
+            slateNavy: '#0B132B',
+            deepNavy: '#061539',
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#E8C96A',
+              muted: 'rgba(212, 175, 55, 0.24)'
+            },
+            alabaster: '#F8FAFC',
+            silverSlate: '#94A3B8'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Mathematical Prestige Styles & Subtle Grain/Grid Polish */
+    body {
+      background-color: #050A18;
+      color: #94A3B8;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .gold-border {
+      border: 1px solid rgba(212, 175, 55, 0.24);
+    }
+
+    .gold-border-hover {
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .gold-border-hover:hover {
+      border-color: rgba(232, 201, 106, 0.55);
+      box-shadow: 0 12px 32px -12px rgba(212, 175, 55, 0.16);
+    }
+
+    .academic-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Custom Range Sliders for Stochastic Controls */
+    input[type="range"].quant-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(148, 163, 184, 0.2);
+      height: 4px;
+      border-radius: 9999px;
+      outline: none;
+    }
+
+    input[type="range"].quant-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #E8C96A;
+      border: 2px solid #050A18;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+    }
+
+    input[type="range"].quant-slider::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #E8C96A;
+      border: 2px solid #050A18;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-alabaster">
+
+  <!-- Reusable SVG Symbol Definition for Official QFS Kangaroo Crest -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden">
+    <symbol id="qfs-crest" viewBox="0 0 200 200">
+      <!-- Deep UMKC Navy Circle Fill -->
+      <circle cx="100" cy="100" r="98" fill="#061539" />
+      <!-- Crisp White Outer Ring -->
+      <circle cx="100" cy="100" r="87" fill="none" stroke="#FFFFFF" stroke-width="3.2" />
+      <!-- Kangaroo Silhouette Clipping Inside Ring -->
+      <defs>
+        <clipPath id="ring-clip">
+          <circle cx="100" cy="100" r="85.4" />
+        </clipPath>
+      </defs>
+      <g clip-path="url(#ring-clip)">
+        <!-- Clean White UMKC Roo Silhouette facing right -->
+        <path fill="#FFFFFF" d="
+          M 22 162
+          C 34 146, 48 128, 56 108
+          C 61 95, 62 82, 66 71
+          C 67 67, 65 64, 62 61
+          C 57 56, 56 46, 56 36
+          C 56 34, 58 34, 60 35
+          C 68 40, 74 49, 76 59
+          C 77 61, 79 61, 80 59
+          C 82 50, 89 43, 97 39
+          C 99 38, 100 40, 99 42
+          C 97 51, 93 58, 86 63
+          C 91 66, 95 69, 96 73
+          C 97 76, 102 80, 105 83
+          C 107 85, 106 88, 104 89
+          C 104 92, 102 94, 98 95
+          C 93 96, 89 93, 84 93
+          C 81 93, 81 98, 82 104
+          C 84 114, 91 124, 98 134
+          C 102 140, 102 146, 98 151
+          C 96 153, 93 153, 93 150
+          C 94 146, 93 142, 90 138
+          C 86 132, 81 127, 78 124
+          C 79 138, 83 155, 79 175
+          L 73 190
+          L 20 185
+          Z
+        " />
+      </g>
+      <!-- Classic White Serif "QFS" Lettering on Lower Right -->
+      <text x="134" y="136" text-anchor="middle" fill="#FFFFFF" font-family="'Cormorant Garamond', Georgia, serif" font-weight="700" font-size="43" letter-spacing="1">QFS</text>
+    </symbol>
+  </svg>
+
+  <!-- ===================================================================== -->
+  <!-- NAVIGATION BAR                                                        -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-obsidian/85 backdrop-blur-md border-b border-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3">
+        <!-- Brand Logo + Name -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <svg class="w-11 h-11 rounded-full shadow-md transition-transform duration-300 group-hover:scale-105" aria-label="QFS UMKC Crest">
+            <use href="#qfs-crest" />
+          </svg>
+          <div>
+            <span class="block font-serif text-lg sm:text-xl font-bold text-alabaster tracking-wide leading-tight">
+              Quantitative Finance Society
+            </span>
+            <span class="block font-mono text-[11px] uppercase tracking-[0.2em] text-gold-light">
+              UMKC · Kansas City
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-silverSlate">
+          <a href="#tracks" class="hover:text-gold-light transition-colors">Tracks &amp; Discord</a>
+          <a href="#competitions" class="hover:text-gold-light transition-colors">Competitions</a>
+          <a href="#events" class="hover:text-gold-light transition-colors">Events</a>
+          <a href="#brain-teasers" class="hover:text-gold-light transition-colors">Brain-Teasers</a>
+          <a href="#leadership" class="hover:text-gold-light transition-colors">Leadership</a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="hidden sm:flex items-center gap-3">
+          <a href="https://roogroups.umkc.edu/QFS/club_signup" target="_blank" rel="noopener noreferrer"
+             class="px-4 py-2 rounded-lg text-xs font-mono uppercase tracking-wider text-alabaster bg-slateNavy hover:bg-deepNavy gold-border transition-all">
+            RooGroups
+          </a>
+          <a href="https://discord.gg/7GfT6gq6B" target="_blank" rel="noopener noreferrer"
+             class="px-4 py-2 rounded-lg text-xs font-mono font-semibold uppercase tracking-wider text-obsidian bg-gradient-to-r from-gold to-gold-light hover:brightness-110 shadow-md transition-all flex items-center gap-2">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
+            </svg>
+            Join Discord
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu"
+                class="lg:hidden p-2.5 rounded-lg text-alabaster bg-slateNavy gold-border hover:border-gold-light focus:outline-none">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-5 pt-2 border-t border-gold/15 space-y-3">
+        <div class="grid grid-cols-2 gap-2 text-sm font-medium">
+          <a href="#tracks" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slateNavy text-alabaster">Tracks &amp; Discord</a>
+          <a href="#competitions" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slateNavy text-alabaster">Competitions</a>
+          <a href="#events" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slateNavy text-alabaster">Events</a>
+          <a href="#brain-teasers" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slateNavy text-alabaster">Brain-Teasers</a>
+          <a href="#leadership" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slateNavy text-alabaster col-span-2">Leadership &amp; Advisor</a>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+          <a href="https://roogroups.umkc.edu/QFS/club_signup" target="_blank" rel="noopener noreferrer"
+             class="w-full text-center px-4 py-2.5 rounded-lg text-xs font-mono uppercase tracking-wider text-alabaster bg-slateNavy gold-border">
+            Join via RooGroups
+          </a>
+          <a href="https://discord.gg/7GfT6gq6B" target="_blank" rel="noopener noreferrer"
+             class="w-full text-center px-4 py-2.5 rounded-lg text-xs font-mono font-semibold uppercase tracking-wider text-obsidian bg-gradient-to-r from-gold to-gold-light">
+            Join Discord Server
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- HERO SECTION WITH INTERACTIVE STOCHASTIC CALCULUS SIMULATION          -->
+  <!-- ===================================================================== -->
+  <section id="top" class="relative min-h-[88vh] flex items-center border-b border-gold/25 overflow-hidden academic-grid-bg">
+    <!-- Subtle Atmospheric Radial Glow -->
+    <div class="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,rgba(56,189,248,0.09),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(212,175,55,0.08),transparent_55%)] pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+        <!-- Left / Main Academic Pitch -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-slateNavy/90 gold-border backdrop-blur-sm">
+            <svg class="w-6 h-6 rounded-full shrink-0" aria-hidden="true">
+              <use href="#qfs-crest" />
+            </svg>
+            <span class="font-mono text-xs uppercase tracking-[0.18em] text-gold-light">
+              University of Missouri–Kansas City
+            </span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-alabaster leading-[1.1] tracking-tight">
+            Quantitative Finance Society <span class="italic font-semibold text-gold-light">at UMKC</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-silverSlate max-w-2xl leading-relaxed font-light">
+            Advancing rigorous mathematical modeling, algorithmic trading, and quantitative research at the University of Missouri–Kansas City. Bridging stochastic calculus, statistical inference, and low-latency software engineering.
+          </p>
+
+          <!-- Primary CTAs -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a href="https://roogroups.umkc.edu/QFS/club_signup" target="_blank" rel="noopener noreferrer"
+               class="px-6 py-3.5 rounded-xl text-xs sm:text-sm font-mono font-semibold uppercase tracking-wider text-obsidian bg-gradient-to-r from-gold to-gold-light hover:brightness-110 shadow-lg shadow-gold/15 transition-all">
+              Join via RooGroups
+            </a>
+            <a href="https://discord.gg/7GfT6gq6B" target="_blank" rel="noopener noreferrer"
+               class="px-6 py-3.5 rounded-xl text-xs sm:text-sm font-mono uppercase tracking-wider text-alabaster bg-slateNavy/90 hover:bg-deepNavy gold-border transition-all flex items-center gap-2">
+              <span>Enter Discord Community</span>
+              <span class="text-gold-light">&rarr;</span>
+            </a>
+          </div>
+
+          <!-- Quick Institutional Links -->
+          <div class="flex flex-wrap items-center gap-4 pt-1 font-mono text-xs text-silverSlate">
+            <a href="#competitions" class="text-gold-light hover:text-alabaster underline decoration-gold/50 underline-offset-4 transition-colors">
+              Competitions
+            </a>
+            <span class="text-gold/30">&bull;</span>
+            <a href="https://www.linkedin.com/company/umkc-quantitative-finance-society/" target="_blank" rel="noopener noreferrer" class="hover:text-alabaster transition-colors">
+              LinkedIn &nearr;
+            </a>
+            <span class="text-gold/30">&bull;</span>
+            <a href="https://github.com/Quantitative-Finance-Society-at-UMKC" target="_blank" rel="noopener noreferrer" class="hover:text-alabaster transition-colors">
+              GitHub &nearr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Right / High-Contrast Interactive Monte Carlo GBM Terminal Card -->
+        <div class="lg:col-span-6">
+          <div class="w-full rounded-2xl bg-slateNavy/95 backdrop-blur-md gold-border p-5 sm:p-6 shadow-2xl">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gold/20 pb-3.5 mb-4">
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-gold-light block">
+                  Live Monte Carlo Engine · 35 Sample Paths
+                </span>
+                <h2 class="font-serif text-xl sm:text-2xl font-bold text-alabaster">
+                  Geometric Brownian Motion
+                </h2>
+              </div>
+              <div class="rounded-lg bg-[#040814] gold-border px-3 py-1.5">
+                <code class="font-mono text-xs sm:text-sm text-alabaster tracking-wide">
+                  dS<sub class="text-gold-light">t</sub> = <span id="eq-mu" class="text-emerald-400">0.12</span>S<sub class="text-gold-light">t</sub> dt + <span id="eq-sigma" class="text-sky-400">0.24</span>S<sub class="text-gold-light">t</sub> dW<sub class="text-gold-light">t</sub>
+                </code>
+              </div>
+            </div>
+
+            <!-- Dedicated High-Contrast Obsidian-Navy Canvas Viewport -->
+            <div id="gbm-canvas-container" class="relative w-full h-60 sm:h-64 rounded-xl bg-[#040814] gold-border overflow-hidden mb-3.5 shadow-inner">
+              <canvas id="gbm-canvas" class="w-full h-full block"></canvas>
+            </div>
+
+            <!-- Compact Color Legend -->
+            <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-3 py-2 rounded-lg bg-[#040814]/90 border border-gold/15 font-mono text-[11px] mb-4">
+              <span class="flex items-center gap-1.5 text-emerald-300">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#10B981] inline-block"></span>
+                Bullish (&gt;$115)
+              </span>
+              <span class="flex items-center gap-1.5 text-sky-300">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8] inline-block"></span>
+                Neutral ($95–$115)
+              </span>
+              <span class="flex items-center gap-1.5 text-rose-300">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#FB7185] inline-block"></span>
+                Tail Drawdown (&lt;$95)
+              </span>
+              <span class="flex items-center gap-1.5 text-yellow-300 font-semibold">
+                <span class="w-3.5 h-0.5 bg-[#FACC15] inline-block shadow-[0_0_6px_#FACC15]"></span>
+                Analytical E[S<sub>t</sub>]
+              </span>
+            </div>
+
+            <!-- Live Terminal Statistics Readouts -->
+            <div class="grid grid-cols-2 gap-3 mb-4">
+              <div class="rounded-xl bg-[#040814]/85 gold-border px-3.5 py-2.5">
+                <span class="block font-mono text-[10px] uppercase tracking-wider text-silverSlate">Analytical Mean E[S<sub>T</sub>]</span>
+                <span id="expected-terminal-display" class="block font-mono text-sm sm:text-base font-semibold text-[#FACC15] mt-0.5">$112.75</span>
+              </div>
+              <div class="rounded-xl bg-[#040814]/85 gold-border px-3.5 py-2.5">
+                <span class="block font-mono text-[10px] uppercase tracking-wider text-silverSlate">95% Confidence Range</span>
+                <span id="ci-range-display" class="block font-mono text-sm sm:text-base font-semibold text-[#7DD3FC] mt-0.5">$68.67 – $174.66</span>
+              </div>
+            </div>
+
+            <!-- Interactive Sliders -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <div class="flex justify-between font-mono text-xs mb-1.5">
+                  <label for="mu-slider" class="text-silverSlate">Drift (<span class="text-gold-light">&mu;</span>)</label>
+                  <span id="mu-display" class="text-emerald-400 font-medium">+12.0%</span>
+                </div>
+                <input id="mu-slider" type="range" min="-0.30" max="0.50" step="0.02" value="0.12" class="w-full quant-slider" />
+              </div>
+
+              <div>
+                <div class="flex justify-between font-mono text-xs mb-1.5">
+                  <label for="sigma-slider" class="text-silverSlate">Volatility (<span class="text-gold-light">&sigma;</span>)</label>
+                  <span id="sigma-display" class="text-sky-400 font-medium">24.0%</span>
+                </div>
+                <input id="sigma-slider" type="range" min="0.05" max="0.65" step="0.01" value="0.24" class="w-full quant-slider" />
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3.5 border-t border-gold/15 flex items-center justify-between gap-3">
+              <span class="font-mono text-[11px] text-silverSlate">
+                S<sub class="text-[9px]">0</sub> = $100.00 · Horizon T = 1.0 yr
+              </span>
+              <button id="resimulate-btn" type="button"
+                      class="px-3.5 py-2 rounded-lg bg-[#040814] hover:bg-deepNavy gold-border font-mono text-xs text-gold-light hover:text-alabaster transition-colors flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                Resimulate Paths
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Institutional Metrics Strip -->
+      <div class="mt-14 pt-8 border-t border-gold/20 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div class="rounded-xl bg-slateNavy/70 backdrop-blur-sm gold-border px-4 py-3.5">
+          <span class="block font-mono text-[11px] uppercase tracking-wider text-gold-light">Curriculum</span>
+          <span class="block font-serif text-xl font-bold text-alabaster mt-0.5">4 Technical Tracks</span>
+        </div>
+        <div class="rounded-xl bg-slateNavy/70 backdrop-blur-sm gold-border px-4 py-3.5">
+          <span class="block font-mono text-[11px] uppercase tracking-wider text-gold-light">Home Base</span>
+          <span class="block font-serif text-xl font-bold text-alabaster mt-0.5">Haag Hall 109 · UMKC</span>
+        </div>
+        <div class="rounded-xl bg-slateNavy/70 backdrop-blur-sm gold-border px-4 py-3.5">
+          <span class="block font-mono text-[11px] uppercase tracking-wider text-gold-light">Inclusivity</span>
+          <span class="block font-serif text-xl font-bold text-alabaster mt-0.5">Open to All Majors</span>
+        </div>
+        <div class="rounded-xl bg-slateNavy/70 backdrop-blur-sm gold-border px-4 py-3.5">
+          <span class="block font-mono text-[11px] uppercase tracking-wider text-gold-light">Active Terms</span>
+          <span class="block font-serif text-xl font-bold text-alabaster mt-0.5">Fall 2026 &amp; Spring 2027</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 1: TECHNICAL TRACKS & DISCORD ARCHITECTURE (#tracks)          -->
+  <!-- ===================================================================== -->
+  <section id="tracks" class="py-20 lg:py-24 academic-grid-bg border-b border-gold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="font-mono text-xs uppercase tracking-[0.22em] text-gold-light block mb-2">
+          01 // Interdisciplinary Architecture
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-alabaster">
+          Technical Tracks &amp; Discord Server
+        </h2>
+        <p class="mt-3 text-silverSlate text-base sm:text-lg font-light">
+          Our Discord server operates as an active quantitative research floor—organized into specialized technical divisions, reading groups, and competition war rooms.
+        </p>
+      </div>
+
+      <!-- Interactive Discord Server Explorer -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Sidebar: Discord Channel Tree -->
+        <div class="lg:col-span-5 rounded-2xl bg-slateNavy gold-border p-4 sm:p-5 shadow-xl">
+          <div class="flex items-center justify-between pb-3.5 mb-3.5 border-b border-gold/20">
+            <div class="flex items-center gap-2.5">
+              <svg class="w-7 h-7 rounded-full" aria-hidden="true">
+                <use href="#qfs-crest" />
+              </svg>
+              <div>
+                <h3 class="font-sans text-sm font-semibold text-alabaster">Quantitative Finance Society</h3>
+                <span class="font-mono text-[11px] text-emerald-400 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+                  Active UMKC Server
+                </span>
+              </div>
+            </div>
+            <span class="font-mono text-[11px] text-silverSlate">5 Divisions</span>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Category: Technical Tracks -->
+            <div>
+              <div class="px-2 mb-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-gold-light">
+                Technical Tracks
+              </div>
+              <div class="space-y-1" id="discord-channel-list">
+                <button type="button" data-track="quant-trading"
+                        class="track-tab-btn w-full text-left px-3 py-2.5 rounded-xl font-mono text-sm flex items-center justify-between transition-all bg-obsidian text-alabaster gold-border cursor-pointer">
+                  <span><span class="text-gold-light mr-1.5">#</span>quant-trading</span>
+                  <span class="text-[10px] uppercase tracking-wider text-gold-light">Track I</span>
+                </button>
+                <button type="button" data-track="quant-research"
+                        class="track-tab-btn w-full text-left px-3 py-2.5 rounded-xl font-mono text-sm flex items-center justify-between transition-all text-silverSlate hover:text-alabaster hover:bg-obsidian/50 border border-transparent cursor-pointer">
+                  <span><span class="text-gold-light/70 mr-1.5">#</span>quant-research</span>
+                  <span class="text-[10px] uppercase tracking-wider text-silverSlate">Track II</span>
+                </button>
+                <button type="button" data-track="software-engineering"
+                        class="track-tab-btn w-full text-left px-3 py-2.5 rounded-xl font-mono text-sm flex items-center justify-between transition-all text-silverSlate hover:text-alabaster hover:bg-obsidian/50 border border-transparent cursor-pointer">
+                  <span><span class="text-gold-light/70 mr-1.5">#</span>software-engineering</span>
+                  <span class="text-[10px] uppercase tracking-wider text-silverSlate">Track III</span>
+                </button>
+                <button type="button" data-track="math-and-stats"
+                        class="track-tab-btn w-full text-left px-3 py-2.5 rounded-xl font-mono text-sm flex items-center justify-between transition-all text-silverSlate hover:text-alabaster hover:bg-obsidian/50 border border-transparent cursor-pointer">
+                  <span><span class="text-gold-light/70 mr-1.5">#</span>math-and-stats</span>
+                  <span class="text-[10px] uppercase tracking-wider text-silverSlate">Track IV</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Category: Projects, Comps & Career -->
+            <div>
+              <div class="px-2 mb-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-gold-light">
+                Projects, Comps &amp; Career
+              </div>
+              <button type="button" data-track="projects-and-comps"
+                      class="track-tab-btn w-full text-left px-3 py-2.5 rounded-xl font-mono text-sm flex items-center justify-between transition-all text-silverSlate hover:text-alabaster hover:bg-obsidian/50 border border-transparent cursor-pointer">
+                <span><span class="text-gold-light/70 mr-1.5">#</span>projects-and-comps</span>
+                <span class="text-[10px] uppercase tracking-wider text-silverSlate">Hub</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-gold/15">
+            <a href="https://discord.gg/7GfT6gq6B" target="_blank" rel="noopener noreferrer"
+               class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-gold to-gold-light text-obsidian font-mono text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 hover:brightness-110 transition-all">
+              <span>Open Channel in Discord</span>
+              <span>&nearr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Panel: Active Channel Detail Card -->
+        <div class="lg:col-span-7 rounded-2xl bg-slateNavy gold-border p-6 sm:p-8 shadow-xl min-h-[380px] flex flex-col justify-between">
+          <div id="track-detail-content">
+            <!-- Populated dynamically via JS (with default #quant-trading pre-rendered) -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-gold/20">
+              <div class="flex items-center gap-2.5">
+                <span class="px-3 py-1 rounded-lg bg-obsidian gold-border font-mono text-sm text-gold-light font-medium">
+                  #quant-trading
+                </span>
+                <span class="font-mono text-xs text-silverSlate">Division I · Execution &amp; Pricing</span>
+              </div>
+              <span class="font-mono text-xs text-gold-light">Weekly Drills &amp; Simulators</span>
+            </div>
+
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-alabaster mb-3">
+              Algorithmic Trading &amp; Market Microstructure
+            </h3>
+            <p class="text-silverSlate leading-relaxed mb-6">
+              Focused on how liquidity is supplied, priced, and consumed across modern electronic limit order books. Members study options Greeks, volatility surfaces, expected value optimization, and live market-making heuristics.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+              <div class="rounded-xl bg-obsidian/80 gold-border p-4">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-gold-light block mb-1.5">Core Syllabus</span>
+                <ul class="space-y-1.5 text-sm text-alabaster">
+                  <li>&bull; Market Microstructure &amp; Order Flow</li>
+                  <li>&bull; Options Pricing &amp; Dynamic Delta Hedging</li>
+                  <li>&bull; Mock Market-Making &amp; Adverse Selection</li>
+                </ul>
+              </div>
+              <div class="rounded-xl bg-obsidian/80 gold-border p-4">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-gold-light block mb-1.5">Primary Tooling</span>
+                <div class="flex flex-wrap gap-2 mt-2">
+                  <span class="px-2.5 py-1 rounded-md bg-slateNavy gold-border font-mono text-xs text-alabaster">Python</span>
+                  <span class="px-2.5 py-1 rounded-md bg-slateNavy gold-border font-mono text-xs text-alabaster">NumPy / SciPy</span>
+                  <span class="px-2.5 py-1 rounded-md bg-slateNavy gold-border font-mono text-xs text-alabaster">Black-Scholes-Merton</span>
+                  <span class="px-2.5 py-1 rounded-md bg-slateNavy gold-border font-mono text-xs text-alabaster">LOB Simulators</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-gold/15 flex flex-wrap items-center justify-between gap-4">
+            <span class="font-mono text-xs text-silverSlate">
+              Related channels: <span class="text-alabaster">#announcements</span>, <span class="text-alabaster">#resources</span>
+            </span>
+            <a href="https://discord.gg/7GfT6gq6B" target="_blank" rel="noopener noreferrer"
+               class="font-mono text-xs uppercase tracking-wider text-gold-light hover:text-alabaster transition-colors flex items-center gap-1.5">
+              <span>Join Discussion on Discord</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 2: QUANTITATIVE COMPETITIONS (#competitions)                  -->
+  <!-- ===================================================================== -->
+  <section id="competitions" class="py-20 lg:py-24 border-b border-gold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="max-w-3xl">
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-gold-light block mb-2">
+            02 // Collegiate &amp; Internal Benchmarks
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-alabaster">
+            Quantitative Competitions
+          </h2>
+          <p class="mt-3 text-silverSlate text-base sm:text-lg font-light">
+            QFS organizes multidisciplinary UMKC squads across CS, Mathematics, and Engineering to compete in premier international algorithmic trading and quantitative modeling challenges.
+          </p>
+        </div>
+        <a href="https://discord.gg/7GfT6gq6B" target="_blank" rel="noopener noreferrer"
+           class="shrink-0 px-5 py-3 rounded-xl bg-slateNavy hover:bg-deepNavy gold-border font-mono text-xs uppercase tracking-wider text-gold-light transition-all">
+          Form a Squad in #competitions &rarr;
+        </a>
+      </div>
+
+      <!-- Competitions Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 1. IMC Prosperity -->
+        <article class="rounded-2xl bg-slateNavy gold-border gold-border-hover p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-obsidian gold-border font-mono text-[11px] text-gold-light">
+                Global Algorithmic
+              </span>
+              <span class="font-mono text-xs text-silverSlate">15-Day Simulation</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-alabaster mb-2.5">
+              IMC Prosperity
+            </h3>
+            <p class="text-sm text-silverSlate leading-relaxed mb-5">
+              Global algorithmic and manual trading challenge focused on electronic market making, statistical pairs trading, basket arbitrage, and implied volatility options pricing.
+            </p>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="px-2.5 py-1 rounded-md bg-obsidian/90 font-mono text-[11px] text-alabaster">Market Making</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian/90 font-mono text-[11px] text-alabaster">Python</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian/90 font-mono text-[11px] text-alabaster">Options Pricing</span>
+            </div>
+            <a href="https://discord.gg/7GfT6gq6B" target="_blank" rel="noopener noreferrer"
+               class="w-full py-2.5 px-4 rounded-xl bg-obsidian hover:bg-deepNavy gold-border font-mono text-xs text-gold-light hover:text-alabaster flex items-center justify-between transition-colors">
+              <span>Form Team via Discord</span>
+              <span>&nearr;</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 2. Rotman International Trading Competition (RITC) -->
+        <article class="rounded-2xl bg-slateNavy gold-border gold-border-hover p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-obsidian gold-border font-mono text-[11px] text-gold-light">
+                Collegiate Live Market
+              </span>
+              <span class="font-mono text-xs text-silverSlate">Real-Time Cases</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-alabaster mb-2.5">
+              Rotman International Trading Competition (RITC)
+            </h3>
+            <p class="text-sm text-silverSlate leading-relaxed mb-5">
+              Real-time simulated market cases spanning liquidity risk management, commodities spread trading, fixed income yield curves, and algorithmic execution engines.
+            </p>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="px-2.5 py-1 rounded-md bg-obsidian/90 font-mono text-[11px] text-alabaster">Liquidity Risk</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian/90 font-mono text-[11px] text-alabaster">Algo Execution</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian/90 font-mono text-[11px] text-alabaster">VBA / Python API</span>
+            </div>
+            <a href="https://discord.gg/7GfT6gq6B" target="_blank" rel="noopener noreferrer"
+               class="w-full py-2.5 px-4 rounded-xl bg-obsidian hover:bg-deepNavy gold-border font-mono text-xs text-gold-light hover:text-alabaster flex items-center justify-between transition-colors">
+              <span>Form Team via Discord</span>
+              <span>&nearr;</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 3. Jane Street Electronic Trading Challenge (ETC) -->
+        <article class="rounded-2xl bg-slateNavy gold-border gold-border-hover p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-obsidian gold-border font-mono text-[11px] text-gold-light">
+                Low-Latency Systems
+              </span>
+              <span class="font-mono text-xs text-silverSlate">Live Exchange</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-alabaster mb-2.5">
+              Jane Street Electronic Trading Challenge (ETC)
+            </h3>
+            <p class="text-sm text-silverSlate leading-relaxed mb-5">
+              Fast-paced automated market-making competition testing game theory, Bayesian inference, ETF arbitrage, and resilient real-time software engineering against live order books.
+            </p>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="px-2.5 py-1 rounded-md bg-obsidian/90 font-mono text-[11px] text-alabaster">Game Theory</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian/90 font-mono text-[11px] text-alabaster">C++ / Python</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian/90 font-mono text-[11px] text-alabaster">ETF Arbitrage</span>
+            </div>
+            <a href="https://discord.gg/7GfT6gq6B" target="_blank" rel="noopener noreferrer"
+               class="w-full py-2.5 px-4 rounded-xl bg-obsidian hover:bg-deepNavy gold-border font-mono text-xs text-gold-light hover:text-alabaster flex items-center justify-between transition-colors">
+              <span>Form Team via Discord</span>
+              <span>&nearr;</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 4. Citadel / Correlation One Datathon -->
+        <article class="rounded-2xl bg-slateNavy gold-border gold-border-hover p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-obsidian gold-border font-mono text-[11px] text-gold-light">
+                Quantitative Research
+              </span>
+              <span class="font-mono text-xs text-silverSlate">Empirical Modeling</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-alabaster mb-2.5">
+              Citadel / Correlation One Datathon
+            </h3>
+            <p class="text-sm text-silverSlate leading-relaxed mb-5">
+              Data-driven quantitative modeling and empirical financial research under strict deadlines, challenging teams to extract statistically significant signals from noisy multi-modal datasets.
+            </p>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="px-2.5 py-1 rounded-md bg-obsidian/90 font-mono text-[11px] text-alabaster">Econometrics</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian/90 font-mono text-[11px] text-alabaster">Statistical ML</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian/90 font-mono text-[11px] text-alabaster">Causal Inference</span>
+            </div>
+            <a href="https://discord.gg/7GfT6gq6B" target="_blank" rel="noopener noreferrer"
+               class="w-full py-2.5 px-4 rounded-xl bg-obsidian hover:bg-deepNavy gold-border font-mono text-xs text-gold-light hover:text-alabaster flex items-center justify-between transition-colors">
+              <span>Form Team via Discord</span>
+              <span>&nearr;</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 5. QFS Internal Alpha & Strategy Challenge -->
+        <article class="rounded-2xl bg-gradient-to-br from-slateNavy to-deepNavy gold-border gold-border-hover p-6 flex flex-col justify-between md:col-span-2 lg:col-span-2">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-gold/15 border border-gold/40 font-mono text-[11px] text-gold-light">
+                UMKC Flagship · Society-Wide
+              </span>
+              <span class="font-mono text-xs text-gold-light">Hosted at UMKC · GitHub Evaluated</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-alabaster mb-2.5">
+              QFS Internal Alpha &amp; Strategy Challenge
+            </h3>
+            <p class="text-sm sm:text-base text-silverSlate leading-relaxed mb-5 max-w-3xl">
+              Society-wide backtesting and portfolio optimization competition hosted at UMKC. Teams engineer systematic strategies evaluated out-of-sample on Sharpe ratio, maximum drawdown, turnover constraints, and regime robustness—with winning repositories featured on the official QFS GitHub organization.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md bg-obsidian/90 font-mono text-[11px] text-alabaster">Stochastic Modeling</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian/90 font-mono text-[11px] text-alabaster">Sharpe Optimization</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian/90 font-mono text-[11px] text-alabaster">Out-of-Sample Backtesting</span>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <a href="https://github.com/Quantitative-Finance-Society-at-UMKC" target="_blank" rel="noopener noreferrer"
+                 class="py-2.5 px-4 rounded-xl bg-obsidian hover:bg-slateNavy gold-border font-mono text-xs text-alabaster transition-colors">
+                QFS GitHub &nearr;
+              </a>
+              <a href="https://discord.gg/7GfT6gq6B" target="_blank" rel="noopener noreferrer"
+                 class="py-2.5 px-4 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold/50 font-mono text-xs text-gold-light transition-colors">
+                Register Squad &rarr;
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 3: EVENTS & WORKSHOPS ARCHIVE + SPRING 2027 PREVIEW (#events) -->
+  <!-- ===================================================================== -->
+  <section id="events" class="py-20 lg:py-24 academic-grid-bg border-b border-gold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-gold-light block mb-2">
+            03 // Campus Programming &amp; Seminars
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-alabaster">
+            Events &amp; Workshops Archive
+          </h2>
+          <p class="mt-3 text-silverSlate text-base sm:text-lg font-light max-w-2xl">
+            Documented Fall 2026 technical workshops, quantitative interview prep sessions, and community socials held across the UMKC Volker Campus.
+          </p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter events by category">
+          <button type="button" data-filter="all"
+                  class="event-filter-btn px-4 py-2 rounded-xl font-mono text-xs uppercase tracking-wider bg-gradient-to-r from-gold to-gold-light text-obsidian font-semibold transition-all cursor-pointer">
+            All Events
+          </button>
+          <button type="button" data-filter="Academic"
+                  class="event-filter-btn px-4 py-2 rounded-xl font-mono text-xs uppercase tracking-wider bg-slateNavy text-silverSlate hover:text-alabaster gold-border transition-all cursor-pointer">
+            Academic
+          </button>
+          <button type="button" data-filter="Social"
+                  class="event-filter-btn px-4 py-2 rounded-xl font-mono text-xs uppercase tracking-wider bg-slateNavy text-silverSlate hover:text-alabaster gold-border transition-all cursor-pointer">
+            Social
+          </button>
+          <button type="button" data-filter="Orientation/Welcome"
+                  class="event-filter-btn px-4 py-2 rounded-xl font-mono text-xs uppercase tracking-wider bg-slateNavy text-silverSlate hover:text-alabaster gold-border transition-all cursor-pointer">
+            Orientation/Welcome
+          </button>
+        </div>
+      </div>
+
+      <!-- Fall 2026 Events Grid -->
+      <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Event 1 -->
+        <article data-category="Academic" class="event-card rounded-2xl bg-slateNavy gold-border gold-border-hover p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/40 font-mono text-xs text-gold-light">
+                Academic
+              </span>
+              <span class="font-mono text-xs text-silverSlate">
+                Fall 2026 · 6 Attended
+              </span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-alabaster mb-2">
+              Trading Strategies &amp; Stochastic Processes
+            </h3>
+            <p class="text-sm text-silverSlate leading-relaxed mb-5">
+              Deep dive into continuous-time stochastic processes, geometric Brownian motion, Itô's lemma intuition, and systematic strategy formulation.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-gold/15 grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-xs text-alabaster">
+            <div class="flex items-center gap-2">
+              <span class="text-gold-light">DATE:</span>
+              <span>Thu, Oct 29, 2026</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-gold-light">ROOM:</span>
+              <span>HH, 109 (Haag Hall)</span>
+            </div>
+            <div class="flex items-center gap-2 sm:col-span-2 text-silverSlate">
+              <span class="text-gold-light">TIME:</span>
+              <span>4:00 PM – 5:30 PM CDT (GMT-5)</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Event 2 -->
+        <article data-category="Social" class="event-card rounded-2xl bg-slateNavy gold-border gold-border-hover p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/35 font-mono text-xs text-sky-300">
+                Social
+              </span>
+              <span class="font-mono text-xs text-silverSlate">
+                Fall 2026 · 10 Attended
+              </span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-alabaster mb-2">
+              Poker Night
+            </h3>
+            <p class="text-sm text-silverSlate leading-relaxed mb-5">
+              Applied game theory, pot odds, Bayesian range updating, and Kelly-inspired bankroll management in a friendly society tournament.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-gold/15 grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-xs text-alabaster">
+            <div class="flex items-center gap-2">
+              <span class="text-gold-light">DATE:</span>
+              <span>Fri, Oct 16, 2026</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-gold-light">ROOM:</span>
+              <span>SU, 419 (Student Union)</span>
+            </div>
+            <div class="flex items-center gap-2 sm:col-span-2 text-silverSlate">
+              <span class="text-gold-light">TIME:</span>
+              <span>5:00 PM – 6:30 PM CDT (GMT-5)</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Event 3 -->
+        <article data-category="Academic" class="event-card rounded-2xl bg-slateNavy gold-border gold-border-hover p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/40 font-mono text-xs text-gold-light">
+                Academic
+              </span>
+              <span class="font-mono text-xs text-silverSlate">
+                Fall 2026 · 9 Attended
+              </span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-alabaster mb-2">
+              Brain-Teasers for Quantitative Finance Interviews
+            </h3>
+            <p class="text-sm text-silverSlate leading-relaxed mb-5">
+              Rapid-fire probability puzzles, expected value stopping-time calculations, and market-making interview drills modeled on top proprietary trading firms.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-gold/15 grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-xs text-alabaster">
+            <div class="flex items-center gap-2">
+              <span class="text-gold-light">DATE:</span>
+              <span>Thu, Oct 15, 2026</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-gold-light">ROOM:</span>
+              <span>HH, 109 (Haag Hall)</span>
+            </div>
+            <div class="flex items-center gap-2 sm:col-span-2 text-silverSlate">
+              <span class="text-gold-light">TIME:</span>
+              <span>4:00 PM – 5:00 PM CDT (GMT-5)</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Event 4 -->
+        <article data-category="Orientation/Welcome" class="event-card rounded-2xl bg-slateNavy gold-border gold-border-hover p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 font-mono text-xs text-emerald-300">
+                Orientation/Welcome
+              </span>
+              <span class="font-mono text-xs text-silverSlate">
+                Fall 2026 · 9 Attended
+              </span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-alabaster mb-2">
+              QFS Kick-off
+            </h3>
+            <p class="text-sm text-silverSlate leading-relaxed mb-5">
+              Inaugural Fall 2026 general body meeting introducing our four technical tracks, collegiate competition squads, and society roadmap at UMKC.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-gold/15 grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-xs text-alabaster">
+            <div class="flex items-center gap-2">
+              <span class="text-gold-light">DATE:</span>
+              <span>Thu, Oct 1, 2026</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-gold-light">ROOM:</span>
+              <span>HH, 109 (Haag Hall)</span>
+            </div>
+            <div class="flex items-center gap-2 sm:col-span-2 text-silverSlate">
+              <span class="text-gold-light">TIME:</span>
+              <span>3:00 PM – 4:00 PM CDT (GMT-5)</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Spring 2027 Semester Schedule Announcement Banner -->
+      <div class="mt-10 rounded-2xl bg-gradient-to-r from-deepNavy via-slateNavy to-deepNavy gold-border p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xl">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-gold-light">
+            <span class="w-2 h-2 rounded-full bg-gold-light animate-pulse"></span>
+            Upcoming Term · Spring 2027
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-alabaster">
+            Spring 2027 Semester Schedule &amp; Kickoff
+          </h3>
+          <p class="text-sm sm:text-base text-silverSlate leading-relaxed">
+            New workshops on stochastic volatility, C++ order-book engineering, and IMC Prosperity team formation begin in Spring 2027. Register officially on RooGroups and watch <span class="font-mono text-alabaster">#announcements</span> on Discord for exact room and kickoff dates.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+          <a href="https://roogroups.umkc.edu/QFS/club_signup" target="_blank" rel="noopener noreferrer"
+             class="px-5 py-3 rounded-xl bg-gradient-to-r from-gold to-gold-light text-obsidian font-mono text-xs font-semibold uppercase tracking-wider text-center hover:brightness-110 transition-all">
+            Register on RooGroups
+          </a>
+          <a href="https://discord.gg/7GfT6gq6B" target="_blank" rel="noopener noreferrer"
+             class="px-5 py-3 rounded-xl bg-obsidian hover:bg-slateNavy gold-border text-alabaster font-mono text-xs uppercase tracking-wider text-center transition-colors">
+            Watch #announcements
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 4: INTERACTIVE QUANT INTERVIEW BRAIN-TEASER LAB (#brain-teasers) -->
+  <!-- ===================================================================== -->
+  <section id="brain-teasers" class="py-20 lg:py-24 border-b border-gold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="font-mono text-xs uppercase tracking-[0.22em] text-gold-light block mb-2">
+          04 // Quantitative Aptitude &amp; Stochastic Intuition
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-alabaster">
+          Quant Interview Brain-Teaser Lab
+        </h2>
+        <p class="mt-3 text-silverSlate text-base sm:text-lg font-light">
+          Inspired by our October 15 interview workshop. Select an answer to verify your intuition and unlock the formal martingale, dynamic programming, or no-arbitrage derivation.
+        </p>
+      </div>
+
+      <!-- Interactive 4-Problem Grid -->
+      <div id="brain-teaser-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Rendered dynamically by script for full interactive state & derivations -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 5: LEADERSHIP & FACULTY ADVISOR ("THE TEAM") (#leadership)    -->
+  <!-- ===================================================================== -->
+  <section id="leadership" class="py-20 lg:py-24 academic-grid-bg border-b border-gold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="font-mono text-xs uppercase tracking-[0.22em] text-gold-light block mb-2">
+          05 // Society Governance
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-alabaster">
+          The Team
+        </h2>
+        <p class="mt-3 text-silverSlate text-base sm:text-lg font-light">
+          Student leadership and faculty mentorship guiding quantitative research and technical programming at UMKC.
+        </p>
+      </div>
+
+      <!-- Executive Board 4-Card Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- 1. Cameron Akhtar -->
+        <div class="rounded-2xl bg-slateNavy gold-border gold-border-hover p-6 flex flex-col justify-between text-center">
+          <div>
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-deepNavy gold-border flex items-center justify-center font-serif text-2xl font-bold text-gold-light shadow-inner">
+              CA
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-alabaster">
+              Cameron Akhtar
+            </h3>
+            <p class="font-mono text-xs uppercase tracking-wider text-gold-light mt-1">
+              President
+            </p>
+            <div class="my-4 h-px bg-gold/15"></div>
+            <p class="text-sm text-silverSlate">
+              B.S. Computer Science
+            </p>
+          </div>
+          <div class="mt-6">
+            <a href="https://www.linkedin.com/company/umkc-quantitative-finance-society/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-obsidian hover:bg-deepNavy gold-border font-mono text-xs text-alabaster hover:text-gold-light transition-colors">
+              <span>LinkedIn</span>
+              <span>&nearr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 2. Sunny Sood -->
+        <div class="rounded-2xl bg-slateNavy gold-border gold-border-hover p-6 flex flex-col justify-between text-center">
+          <div>
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-deepNavy gold-border flex items-center justify-center font-serif text-2xl font-bold text-gold-light shadow-inner">
+              SS
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-alabaster">
+              Sunny Sood
+            </h3>
+            <p class="font-mono text-xs uppercase tracking-wider text-gold-light mt-1">
+              Vice President
+            </p>
+            <div class="my-4 h-px bg-gold/15"></div>
+            <p class="text-sm text-silverSlate">
+              PhD, Computer Science
+            </p>
+          </div>
+          <div class="mt-6">
+            <a href="https://www.linkedin.com/company/umkc-quantitative-finance-society/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-obsidian hover:bg-deepNavy gold-border font-mono text-xs text-alabaster hover:text-gold-light transition-colors">
+              <span>LinkedIn</span>
+              <span>&nearr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3. Grace Veit -->
+        <div class="rounded-2xl bg-slateNavy gold-border gold-border-hover p-6 flex flex-col justify-between text-center">
+          <div>
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-deepNavy gold-border flex items-center justify-center font-serif text-2xl font-bold text-gold-light shadow-inner">
+              GV
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-alabaster">
+              Grace Veit
+            </h3>
+            <p class="font-mono text-xs uppercase tracking-wider text-gold-light mt-1">
+              Treasurer
+            </p>
+            <div class="my-4 h-px bg-gold/15"></div>
+            <p class="text-sm text-silverSlate">
+              B.S. Mathematics
+            </p>
+          </div>
+          <div class="mt-6">
+            <span class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-obsidian/50 border border-gold/10 font-mono text-xs text-silverSlate/70">
+              Mathematics Division
+            </span>
+          </div>
+        </div>
+
+        <!-- 4. Mason Nguyen -->
+        <div class="rounded-2xl bg-slateNavy gold-border gold-border-hover p-6 flex flex-col justify-between text-center">
+          <div>
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-deepNavy gold-border flex items-center justify-center font-serif text-2xl font-bold text-gold-light shadow-inner">
+              MN
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-alabaster">
+              Mason Nguyen
+            </h3>
+            <p class="font-mono text-xs uppercase tracking-wider text-gold-light mt-1">
+              Head of Project Management
+            </p>
+            <div class="my-4 h-px bg-gold/15"></div>
+            <p class="text-sm text-silverSlate">
+              B.S. Mechanical Engineering
+            </p>
+          </div>
+          <div class="mt-6">
+            <a href="https://www.linkedin.com/company/umkc-quantitative-finance-society/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-obsidian hover:bg-deepNavy gold-border font-mono text-xs text-alabaster hover:text-gold-light transition-colors">
+              <span>LinkedIn</span>
+              <span>&nearr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Distinguished Faculty Advisor Feature Card -->
+      <div class="mt-10 max-w-2xl mx-auto">
+        <div class="rounded-2xl bg-gradient-to-b from-deepNavy to-slateNavy gold-border p-7 sm:p-8 text-center shadow-2xl relative overflow-hidden">
+          <div class="inline-block px-3 py-1 rounded-full bg-gold/15 border border-gold/35 font-mono text-[11px] uppercase tracking-[0.2em] text-gold-light mb-3">
+            Faculty Advisor
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-alabaster">
+            Dr. Shuhao Cao
+          </h3>
+          <p class="text-sm sm:text-base text-silverSlate mt-1.5">
+            Assistant Professor of Mathematics and Statistics · University of Missouri–Kansas City
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- INSTITUTIONAL FOOTER                                                  -->
+  <!-- ===================================================================== -->
+  <footer class="bg-obsidian py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-8 border-b border-gold/20">
+        <!-- Brand Identity -->
+        <div class="flex items-center gap-4 text-center md:text-left">
+          <svg class="w-12 h-12 rounded-full shrink-0" aria-label="QFS UMKC Crest">
+            <use href="#qfs-crest" />
+          </svg>
+          <div>
+            <p class="font-serif text-xl font-bold text-alabaster">
+              Quantitative Finance Society at UMKC
+            </p>
+            <p class="font-mono text-xs text-silverSlate mt-0.5">
+              University of Missouri–Kansas City · Kansas City, MO
+            </p>
+          </div>
+        </div>
+
+        <!-- External Social & Institutional Links -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="https://discord.gg/7GfT6gq6B" target="_blank" rel="noopener noreferrer"
+             class="px-4 py-2.5 rounded-xl bg-slateNavy hover:bg-deepNavy gold-border font-mono text-xs text-alabaster hover:text-gold-light transition-colors flex items-center gap-2">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
+            </svg>
+            <span>Discord</span>
+          </a>
+
+          <a href="https://roogroups.umkc.edu/QFS/club_signup" target="_blank" rel="noopener noreferrer"
+             class="px-4 py-2.5 rounded-xl bg-slateNavy hover:bg-deepNavy gold-border font-mono text-xs text-alabaster hover:text-gold-light transition-colors flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+            </svg>
+            <span>RooGroups</span>
+          </a>
+
+          <a href="https://www.linkedin.com/company/umkc-quantitative-finance-society/" target="_blank" rel="noopener noreferrer"
+             class="px-4 py-2.5 rounded-xl bg-slateNavy hover:bg-deepNavy gold-border font-mono text-xs text-alabaster hover:text-gold-light transition-colors flex items-center gap-2">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+
+          <a href="https://github.com/Quantitative-Finance-Society-at-UMKC" target="_blank" rel="noopener noreferrer"
+             class="px-4 py-2.5 rounded-xl bg-slateNavy hover:bg-deepNavy gold-border font-mono text-xs text-alabaster hover:text-gold-light transition-colors flex items-center gap-2">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-silverSlate/80">
+        <p>&copy; 2026 Quantitative Finance Society at UMKC. All rights reserved.</p>
+        <p class="text-gold-light/80">dS<sub>t</sub> = &mu;S<sub>t</sub> dt + &sigma;S<sub>t</sub> dW<sub>t</sub></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: STOCHASTIC SIMULATION, TRACK EXPLORER, FILTERS & QUIZ LAB -->
+  <!-- ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* -------------------------------------------------------------------
+       * 1. MOBILE NAVIGATION TOGGLE
+       * ------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden', !isHidden);
+          iconOpen.classList.toggle('hidden', isHidden);
+          iconClose.classList.toggle('hidden', !isHidden);
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+          });
+        });
+      }
+
+      /* -------------------------------------------------------------------
+       * 2. INTERACTIVE GEOMETRIC BROWNIAN MOTION (GBM) MONTE CARLO CANVAS
+       * ------------------------------------------------------------------- */
+      const canvas = document.getElementById('gbm-canvas');
+      const container = document.getElementById('gbm-canvas-container');
+      const muSlider = document.getElementById('mu-slider');
+      const sigmaSlider = document.getElementById('sigma-slider');
+      const muDisplay = document.getElementById('mu-display');
+      const sigmaDisplay = document.getElementById('sigma-display');
+      const eqMu = document.getElementById('eq-mu');
+      const eqSigma = document.getElementById('eq-sigma');
+      const expectedTerminalDisplay = document.getElementById('expected-terminal-display');
+      const ciRangeDisplay = document.getElementById('ci-range-display');
+      const resimulateBtn = document.getElementById('resimulate-btn');
+
+      const NUM_PATHS = 35;
+      const STEPS = 140;
+      const S0 = 100.0;
+      let mu = parseFloat(muSlider.value);
+      let sigma = parseFloat(sigmaSlider.value);
+      let shocks = []; // Store standard normal increments Z_t so slider updates smoothly morph existing realizations
+      let animProgress = 0;
+      let animFrameId = null;
+
+      // Box-Muller transform for standard normal variates Z ~ N(0, 1)
+      function randNormal() {
+        let u = 0, v = 0;
+        while (u === 0) u = Math.random();
+        while (v === 0) v = Math.random();
+        return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+      }
+
+      function generateShocks() {
+        shocks = [];
+        for (let p = 0; p < NUM_PATHS; p++) {
+          const pathShocks = [];
+          for (let t = 0; t < STEPS; t++) {
+            pathShocks.push(randNormal());
+          }
+          shocks.push(pathShocks);
+        }
+      }
+
+      function resizeCanvas() {
+        if (!canvas || !container) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = container.getBoundingClientRect();
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawGBM(animProgress);
+      }
+
+      function drawGBM(progress) {
+        if (!canvas || !container) return;
+        const ctx = canvas.getContext('2d');
+        const width = container.getBoundingClientRect().width;
+        const height = container.getBoundingClientRect().height;
+
+        // Fill rich dark obsidian-navy background (#040814)
+        ctx.fillStyle = '#040814';
+        ctx.fillRect(0, 0, width, height);
+
+        // Plot area padding for high-contrast price & time axis labels
+        const padLeft = 48;
+        const padRight = 16;
+        const padTop = 18;
+        const padBottom = 26;
+        const plotW = Math.max(10, width - padLeft - padRight);
+        const plotH = Math.max(10, height - padTop - padBottom);
+
+        // Price domain [$60, $180] with explicit grid ticks at $80, $100, $120, $140, $160
+        const minPrice = 60;
+        const maxPrice = 180;
+        const priceTicks = [80, 100, 120, 140, 160];
+        const mapX = (t) => padLeft + (t / STEPS) * plotW;
+        const mapY = (price) => {
+          const clamped = Math.max(minPrice - 8, Math.min(maxPrice + 8, price));
+          const ratio = (clamped - minPrice) / (maxPrice - minPrice);
+          return padTop + plotH - ratio * plotH;
+        };
+
+        // Draw horizontal price gridlines and high-contrast white/ice-cyan labels
+        ctx.save();
+        ctx.font = '11px "JetBrains Mono", monospace';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+
+        priceTicks.forEach((tickPrice) => {
+          const y = mapY(tickPrice);
+          ctx.beginPath();
+          ctx.strokeStyle = tickPrice === 100
+            ? 'rgba(212, 175, 55, 0.28)'
+            : 'rgba(148, 197, 255, 0.12)';
+          ctx.setLineDash(tickPrice === 100 ? [5, 4] : [3, 5]);
+          ctx.lineWidth = tickPrice === 100 ? 1.2 : 1.0;
+          ctx.moveTo(padLeft, y);
+          ctx.lineTo(width - padRight, y);
+          ctx.stroke();
+
+          ctx.fillStyle = tickPrice === 100 ? '#FDE68A' : '#E0F2FE';
+          ctx.fillText(`$${tickPrice}`, padLeft - 7, y);
+        });
+
+        // Draw vertical time gridlines and t = 0 to t = 1.0 yr axis labels
+        const timeTicks = [
+          { frac: 0, label: 't=0' },
+          { frac: 0.25, label: '0.25y' },
+          { frac: 0.5, label: '0.50y' },
+          { frac: 0.75, label: '0.75y' },
+          { frac: 1.0, label: '1.0 yr' }
+        ];
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        timeTicks.forEach((tk, idx) => {
+          const x = padLeft + tk.frac * plotW;
+          ctx.beginPath();
+          ctx.strokeStyle = 'rgba(148, 197, 255, 0.12)';
+          ctx.setLineDash([3, 5]);
+          ctx.lineWidth = 1.0;
+          ctx.moveTo(x, padTop);
+          ctx.lineTo(x, padTop + plotH);
+          ctx.stroke();
+
+          ctx.fillStyle = '#E0F2FE';
+          if (idx === 0) ctx.textAlign = 'left';
+          else if (idx === timeTicks.length - 1) ctx.textAlign = 'right';
+          else ctx.textAlign = 'center';
+          ctx.fillText(tk.label, x, padTop + plotH + 7);
+        });
+        ctx.restore();
+
+        const dt = 1.0 / STEPS;
+        const sqrtDt = Math.sqrt(dt);
+        const visibleSteps = Math.max(2, Math.floor(STEPS * progress));
+
+        // Compute exact analytical GBM paths: S_t = S_0 * exp((mu - 0.5 * sigma^2)*dt + sigma*sqrt(dt)*Z_t)
+        const paths = [];
+        for (let p = 0; p < NUM_PATHS; p++) {
+          const pts = [S0];
+          let s = S0;
+          for (let t = 0; t < STEPS; t++) {
+            const driftTerm = (mu - 0.5 * sigma * sigma) * dt;
+            const diffusionTerm = sigma * sqrtDt * shocks[p][t];
+            s = s * Math.exp(driftTerm + diffusionTerm);
+            pts.push(s);
+          }
+          paths.push(pts);
+        }
+
+        // Clip rendering inside plot region so extreme paths stay cleanly framed
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(padLeft, padTop - 4, plotW, plotH + 8);
+        ctx.clip();
+
+        // Draw 95% analytical log-normal confidence interval bounds in bright cyan (#7DD3FC)
+        ctx.save();
+        ctx.strokeStyle = '#7DD3FC';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([5, 5]);
+
+        // Upper 97.5% quantile
+        ctx.beginPath();
+        for (let t = 0; t <= visibleSteps; t++) {
+          const tau = t * dt;
+          const upperS = S0 * Math.exp((mu - 0.5 * sigma * sigma) * tau + 1.96 * sigma * Math.sqrt(tau));
+          const x = mapX(t);
+          const y = mapY(upperS);
+          if (t === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Lower 2.5% quantile
+        ctx.beginPath();
+        for (let t = 0; t <= visibleSteps; t++) {
+          const tau = t * dt;
+          const lowerS = S0 * Math.exp((mu - 0.5 * sigma * sigma) * tau - 1.96 * sigma * Math.sqrt(tau));
+          const x = mapX(t);
+          const y = mapY(lowerS);
+          if (t === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // Draw vivid color-coded Monte Carlo sample paths based on terminal value S_T
+        for (let p = 0; p < NUM_PATHS; p++) {
+          const terminalS = paths[p][STEPS];
+          let strokeColor;
+          let lineW = 1.35;
+
+          if (terminalS > 1.15 * S0) {
+            // Strong positive paths: vibrant emerald-teal and luminous gold
+            strokeColor = p % 3 === 0
+              ? 'rgba(245, 158, 11, 0.78)'
+              : 'rgba(16, 185, 129, 0.80)';
+            lineW = 1.5;
+          } else if (terminalS >= 0.95 * S0) {
+            // Moderate positive / neutral paths: bright electric cyan and vivid periwinkle-blue
+            strokeColor = p % 2 === 0
+              ? 'rgba(56, 189, 248, 0.75)'
+              : 'rgba(96, 165, 250, 0.72)';
+          } else {
+            // Drawdown / lower-tail paths: vivid coral-rose
+            strokeColor = 'rgba(251, 113, 133, 0.72)';
+          }
+
+          ctx.beginPath();
+          ctx.lineWidth = lineW;
+          ctx.strokeStyle = strokeColor;
+
+          for (let t = 0; t <= visibleSteps; t++) {
+            const x = mapX(t);
+            const y = mapY(paths[p][t]);
+            if (t === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+
+        // Draw glowing bold Antique Gold analytical expected value curve E[S_t] = S_0 * exp(mu * t)
+        ctx.save();
+        ctx.beginPath();
+        ctx.lineWidth = 2.8;
+        ctx.strokeStyle = '#FACC15';
+        ctx.shadowColor = 'rgba(250, 204, 21, 0.75)';
+        ctx.shadowBlur = 10;
+        for (let t = 0; t <= visibleSteps; t++) {
+          const x = mapX(t);
+          const expectedS = S0 * Math.exp(mu * (t * dt));
+          const y = mapY(expectedS);
+          if (t === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.restore(); // End plot region clip
+      }
+
+      function animatePaths() {
+        if (animFrameId) cancelAnimationFrame(animFrameId);
+        animProgress = 0;
+        function step() {
+          animProgress += 0.028;
+          if (animProgress >= 1) {
+            animProgress = 1;
+            drawGBM(1);
+            return;
+          }
+          drawGBM(animProgress);
+          animFrameId = requestAnimationFrame(step);
+        }
+        animFrameId = requestAnimationFrame(step);
+      }
+
+      function updateParamLabels() {
+        const muSign = mu >= 0 ? '+' : '';
+        muDisplay.textContent = `${muSign}${(mu * 100).toFixed(1)}%`;
+        sigmaDisplay.textContent = `${(sigma * 100).toFixed(1)}%`;
+        eqMu.textContent = mu.toFixed(2);
+        eqSigma.textContent = sigma.toFixed(2);
+
+        // Update live terminal analytical statistics
+        const expectedST = S0 * Math.exp(mu * 1.0);
+        const lower95 = S0 * Math.exp((mu - 0.5 * sigma * sigma) - 1.96 * sigma);
+        const upper95 = S0 * Math.exp((mu - 0.5 * sigma * sigma) + 1.96 * sigma);
+
+        if (expectedTerminalDisplay) {
+          expectedTerminalDisplay.textContent = `$${expectedST.toFixed(2)}`;
+        }
+        if (ciRangeDisplay) {
+          ciRangeDisplay.textContent = `$${lower95.toFixed(2)} – $${upper95.toFixed(2)}`;
+        }
+      }
+
+      muSlider.addEventListener('input', (e) => {
+        mu = parseFloat(e.target.value);
+        updateParamLabels();
+        drawGBM(1);
+      });
+
+      sigmaSlider.addEventListener('input', (e) => {
+        sigma = parseFloat(e.target.value);
+        updateParamLabels();
+        drawGBM(1);
+      });
+
+      resimulateBtn.addEventListener('click', () => {
+        generateShocks();
+        animatePaths();
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+
+      /* -------------------------------------------------------------------
+       * 3. DISCORD TECHNICAL TRACKS EXPLORER
+       * ------------------------------------------------------------------- */
+      const trackData = {
+        'quant-trading': {
+          channel: '#quant-trading',
+          badge: 'Division I · Execution & Pricing',
+          tag: 'Weekly Drills & Simulators',
+          title: 'Algorithmic Trading & Market Microstructure',
+          description:
+            'Focused on how liquidity is supplied, priced, and consumed across modern electronic limit order books. Members study options Greeks, volatility surfaces, expected value optimization, and live market-making heuristics.',
+          syllabus: [
+            'Market Microstructure & Order Flow',
+            'Options Pricing & Dynamic Delta Hedging',
+            'Mock Market-Making & Adverse Selection'
+          ],
+          tools: ['Python', 'NumPy / SciPy', 'Black-Scholes-Merton', 'LOB Simulators'],
+          related: '#announcements, #resources'
+        },
+        'quant-research': {
+          channel: '#quant-research',
+          badge: 'Division II · Alpha & Econometrics',
+          tag: 'Empirical Signal Discovery',
+          title: 'Statistical Arbitrage & Alpha Factor Research',
+          description:
+            'Dedicated to hypothesis-driven empirical modeling of financial time series. Members investigate cointegration, factor neutrality, regime-switching models, and rigorous out-of-sample cross-validation.',
+          syllabus: [
+            'Statistical Arbitrage & Pairs Cointegration',
+            'Alpha Factor Discovery & Orthogonalization',
+            'Time-Series Econometrics & ML in Finance'
+          ],
+          tools: ['Pandas / Polars', 'Statsmodels', 'Scikit-Learn / PyTorch', 'Jupyter'],
+          related: '#paper-discussion, #resources'
+        },
+        'software-engineering': {
+          channel: '#software-engineering',
+          badge: 'Division III · Low-Latency Systems',
+          tag: 'Systems & Infrastructure',
+          title: 'High-Performance Trading Systems & Backtesters',
+          description:
+            'Engineering deterministic, low-latency market infrastructure. Members build event-driven backtesting engines, matching-engine limit order books, and real-time exchange API connectors.',
+          syllabus: [
+            'Low-Latency C++20 & Rust Memory Architecture',
+            'Event-Driven Python & C++ Backtesting Engines',
+            'Financial Data Pipelines & WebSocket Feeds'
+          ],
+          tools: ['C++20', 'Rust', 'Python', 'Git / Linux'],
+          related: '#project-collab, #competitions'
+        },
+        'math-and-stats': {
+          channel: '#math-and-stats',
+          badge: 'Division IV · Theoretical Foundations',
+          tag: 'Proofs & Stochastic Analysis',
+          title: 'Stochastic Calculus & Probability Theory',
+          description:
+            'Grounded in mathematical rigor alongside UMKC Mathematics & Statistics coursework. Topics span continuous-time martingales, Brownian motion, PDE methods, and numerical Monte Carlo variance reduction.',
+          syllabus: [
+            'Itô Calculus, Martingales & Girsanov Theorem',
+            'Measure-Theoretic Probability & Linear Algebra',
+            'Monte Carlo Methods & Finite Difference PDEs'
+          ],
+          tools: ['LaTeX', 'MATLAB / Python', 'Stochastic Differential Equations', 'Probability Proofs'],
+          related: '#paper-discussion, #resources'
+        },
+        'projects-and-comps': {
+          channel: '#projects-and-comps',
+          badge: 'Division V · Applied Collaboration',
+          tag: 'Squads, Papers & Careers',
+          title: 'Competitions, Research Papers & Career Prep',
+          description:
+            'Encompassing #competitions, #paper-discussion, #project-collab, and #career-and-internships. Members form collegiate competition teams, dissect seminal quant papers, and prepare resumes for quantitative internships.',
+          syllabus: [
+            'IMC Prosperity, RITC & Jane Street ETC Team Formation',
+            'Bi-Weekly Quantitative Finance Paper Reading Group',
+            'Quant Interview Mock Drills & Resume Reviews'
+          ],
+          tools: ['#competitions', '#paper-discussion', '#project-collab', '#career-and-internships'],
+          related: '#introductions, #general'
+        }
+      };
+
+      const trackBtns = document.querySelectorAll('.track-tab-btn');
+      const trackDetailContainer = document.getElementById('track-detail-content');
+
+      trackBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-track');
+          const info = trackData[key];
+          if (!info) return;
+
+          // Update active button state
+          trackBtns.forEach(b => {
+            b.classList.remove('bg-obsidian', 'text-alabaster', 'gold-border');
+            b.classList.add('text-silverSlate', 'border-transparent');
+          });
+          btn.classList.remove('text-silverSlate', 'border-transparent');
+          btn.classList.add('bg-obsidian', 'text-alabaster', 'gold-border');
+
+          // Render selected track detail
+          trackDetailContainer.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-gold/20">
+              <div class="flex items-center gap-2.5">
+                <span class="px-3 py-1 rounded-lg bg-obsidian gold-border font-mono text-sm text-gold-light font-medium">
+                  ${info.channel}
+                </span>
+                <span class="font-mono text-xs text-silverSlate">${info.badge}</span>
+              </div>
+              <span class="font-mono text-xs text-gold-light">${info.tag}</span>
+            </div>
+
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-alabaster mb-3">
+              ${info.title}
+            </h3>
+            <p class="text-silverSlate leading-relaxed mb-6">
+              ${info.description}
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+              <div class="rounded-xl bg-obsidian/80 gold-border p-4">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-gold-light block mb-1.5">Core Syllabus</span>
+                <ul class="space-y-1.5 text-sm text-alabaster">
+                  ${info.syllabus.map(item => `<li>&bull; ${item}</li>`).join('')}
+                </ul>
+              </div>
+              <div class="rounded-xl bg-obsidian/80 gold-border p-4">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-gold-light block mb-1.5">Primary Tooling / Sub-Channels</span>
+                <div class="flex flex-wrap gap-2 mt-2">
+                  ${info.tools.map(t => `<span class="px-2.5 py-1 rounded-md bg-slateNavy gold-border font-mono text-xs text-alabaster">${t}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        });
+      });
+
+      /* -------------------------------------------------------------------
+       * 4. EVENTS ARCHIVE CATEGORY FILTER
+       * ------------------------------------------------------------------- */
+      const filterBtns = document.querySelectorAll('.event-filter-btn');
+      const eventCards = document.querySelectorAll('.event-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const selected = btn.getAttribute('data-filter');
+
+          filterBtns.forEach(b => {
+            b.classList.remove('bg-gradient-to-r', 'from-gold', 'to-gold-light', 'text-obsidian', 'font-semibold');
+            b.classList.add('bg-slateNavy', 'text-silverSlate', 'gold-border');
+          });
+          btn.classList.remove('bg-slateNavy', 'text-silverSlate', 'gold-border');
+          btn.classList.add('bg-gradient-to-r', 'from-gold', 'to-gold-light', 'text-obsidian', 'font-semibold');
+
+          eventCards.forEach(card => {
+            const cat = card.getAttribute('data-category');
+            if (selected === 'all' || cat === selected) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      /* -------------------------------------------------------------------
+       * 5. INTERACTIVE QUANT INTERVIEW BRAIN-TEASER LAB (4 PROBLEMS)
+       * ------------------------------------------------------------------- */
+      const brainTeasers = [
+        {
+          id: 'ht-stopping',
+          number: 'Problem 01',
+          difficulty: 'Martingales · Classic',
+          title: 'Fair Coin Stopping Time ("HTH")',
+          prompt:
+            'You repeatedly flip a fair coin (p = 0.5) until the exact sequence Heads–Tails–Heads (HTH) appears consecutively. What is the expected number of coin tosses required?',
+          hint: 'Consider Conway’s algorithm or construct a fair betting martingale where a new gambler bets $1 on H, doubling to $2 on T, and $4 on H.',
+          options: ['6 tosses', '8 tosses', '10 tosses', '12 tosses'],
+          correctIndex: 2,
+          explanation:
+            'By Optional Stopping Theorem (Conway’s leading-numbers algorithm): HTH overlaps with itself on prefix/suffix "H" (length 1) and full match "HTH" (length 3). Thus E[τ] = 2³ + 2¹ = 8 + 2 = 10 tosses.'
+        },
+        {
+          id: 'dice-reroll',
+          number: 'Problem 02',
+          difficulty: 'Dynamic Programming',
+          title: 'Optimal Dice Re-Roll Strategy',
+          prompt:
+            'You roll a fair 6-sided die and receive dollars equal to the face value shown. Before collecting, you may optionally pay nothing to re-roll once—forfeiting your first roll. What is the fair expected value of this game?',
+          hint: 'Compute the expected value of a single roll first (3.5), then only re-roll when your first roll falls strictly below that threshold.',
+          options: ['$3.50', '$4.00', '$4.25', '$4.50'],
+          correctIndex: 2,
+          explanation:
+            'A single roll has E[X₂] = 3.5. By Bellman optimality, you keep rolls {4, 5, 6} (prob 1/2, average 5) and re-roll {1, 2, 3} (prob 1/2, expected payoff 3.5). Total EV = 0.5(5) + 0.5(3.5) = 2.50 + 1.75 = $4.25.'
+        },
+        {
+          id: 'kelly-criterion',
+          number: 'Problem 03',
+          difficulty: 'Portfolio Sizing',
+          title: 'Kelly Criterion Optimal Fraction',
+          prompt:
+            'You are offered a repeatable favorable wager with a 60% probability of winning (+100% return, even-money 1:1 payout) and a 40% probability of losing your staked amount. What fraction f* of bankroll maximizes long-run logarithmic wealth growth?',
+          hint: 'Maximize G(f) = p·ln(1 + f) + q·ln(1 − f) by setting dG/df = 0, yielding f* = p − q for even-money odds.',
+          options: ['10% (0.10)', '20% (0.20)', '30% (0.30)', '60% (0.60)'],
+          correctIndex: 1,
+          explanation:
+            'For an even-money bet (b = 1), the Kelly fraction is f* = p − q = 0.60 − 0.40 = 0.20 (20% of capital per bet). Over-betting beyond 2f* = 40% yields negative asymptotic geometric growth.'
+        },
+        {
+          id: 'forward-no-arb',
+          number: 'Problem 04',
+          difficulty: 'Arbitrage Pricing',
+          title: 'Continuous-Time Forward Pricing',
+          prompt:
+            'A non-dividend-paying stock trades at spot S₀ = $100.00. Assuming a constant continuously compounded risk-free rate r = 5.0% per annum and zero transaction costs, what is the no-arbitrage 1-year forward price F₀,₁?',
+          hint: 'Replicate the forward payoff S₁ − K by borrowing S₀ at rate r to buy one share today and holding until maturity T = 1.',
+          options: ['$100.00', '$105.00', '$100 · e^(0.05) ≈ $105.13', '$100 · e^(−0.05) ≈ $95.12'],
+          correctIndex: 2,
+          explanation:
+            'By cash-and-carry no-arbitrage, borrowing $100 at continuously compounded rate r = 0.05 requires repaying $100·e^(0.05×1) ≈ $105.1271 at T = 1. Any other forward price permits a riskless lock-in profit.'
+        }
+      ];
+
+      const teaserGrid = document.getElementById('brain-teaser-grid');
+
+      function renderBrainTeasers() {
+        if (!teaserGrid) return;
+        teaserGrid.innerHTML = brainTeasers.map((q, qIdx) => `
+          <article class="rounded-2xl bg-slateNavy gold-border p-6 sm:p-7 flex flex-col justify-between shadow-lg">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-xs uppercase tracking-wider text-gold-light font-semibold">
+                  ${q.number}
+                </span>
+                <span class="px-2.5 py-1 rounded-md bg-obsidian gold-border font-mono text-[11px] text-silverSlate">
+                  ${q.difficulty}
+                </span>
+              </div>
+
+              <h3 class="font-serif text-2xl font-bold text-alabaster mb-2.5">
+                ${q.title}
+              </h3>
+
+              <p class="text-sm sm:text-base text-silverSlate leading-relaxed mb-5">
+                ${q.prompt}
+              </p>
+
+              <!-- Multiple Choice Options -->
+              <div class="space-y-2.5 mb-5" id="options-${q.id}">
+                ${q.options.map((opt, optIdx) => `
+                  <button type="button"
+                          data-qidx="${qIdx}"
+                          data-optidx="${optIdx}"
+                          class="teaser-opt-btn w-full text-left px-4 py-3 rounded-xl bg-obsidian/85 hover:bg-deepNavy gold-border font-mono text-xs sm:text-sm text-alabaster flex items-center justify-between transition-all cursor-pointer">
+                    <span><span class="text-gold-light mr-2">${String.fromCharCode(65 + optIdx)}.</span> ${opt}</span>
+                    <span class="status-badge font-mono text-[11px]"></span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Hint & Derivation Drawer -->
+            <div class="pt-3 border-t border-gold/15">
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" data-hint-target="hint-${q.id}"
+                        class="toggle-hint-btn font-mono text-xs text-gold-light hover:text-alabaster underline decoration-gold/40 underline-offset-4 cursor-pointer">
+                  Show Mathematical Hint
+                </button>
+                <span id="feedback-${q.id}" class="font-mono text-xs"></span>
+              </div>
+
+              <div id="hint-${q.id}" class="hidden mt-3 rounded-xl bg-obsidian/80 border border-gold/20 p-3.5 text-xs text-silverSlate leading-relaxed">
+                <strong class="text-gold-light font-mono uppercase">Hint:</strong> ${q.hint}
+              </div>
+
+              <div id="solution-${q.id}" class="hidden mt-3 rounded-xl bg-emerald-950/35 border border-emerald-500/35 p-4 text-xs sm:text-sm text-alabaster leading-relaxed">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-400 block mb-1">Formal Derivation</span>
+                ${q.explanation}
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        // Attach Hint Toggles
+        document.querySelectorAll('.toggle-hint-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-hint-target');
+            const hintBox = document.getElementById(targetId);
+            if (!hintBox) return;
+            const isHidden = hintBox.classList.contains('hidden');
+            hintBox.classList.toggle('hidden', !isHidden);
+            btn.textContent = isHidden ? 'Hide Mathematical Hint' : 'Show Mathematical Hint';
+          });
+        });
+
+        // Attach Answer Selection Handlers
+        document.querySelectorAll('.teaser-opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const qIdx = parseInt(btn.getAttribute('data-qidx'), 10);
+            const optIdx = parseInt(btn.getAttribute('data-optidx'), 10);
+            const question = brainTeasers[qIdx];
+            const isCorrect = optIdx === question.correctIndex;
+
+            const optionGroup = document.getElementById(`options-${question.id}`);
+            const allBtns = optionGroup.querySelectorAll('.teaser-opt-btn');
+            const feedbackEl = document.getElementById(`feedback-${question.id}`);
+            const solutionEl = document.getElementById(`solution-${question.id}`);
+
+            // Reset option styles for this problem
+            allBtns.forEach((b, idx) => {
+              b.classList.remove('border-emerald-400', 'bg-emerald-950/40', 'border-rose-400', 'bg-rose-950/35');
+              const badge = b.querySelector('.status-badge');
+              badge.textContent = '';
+              if (idx === question.correctIndex && isCorrect) {
+                b.classList.add('border-emerald-400', 'bg-emerald-950/40');
+                badge.textContent = 'VERIFIED';
+                badge.className = 'status-badge font-mono text-[11px] text-emerald-400';
+              }
+            });
+
+            if (isCorrect) {
+              feedbackEl.textContent = 'Correct · Derivation Unlocked';
+              feedbackEl.className = 'font-mono text-xs text-emerald-400';
+              solutionEl.classList.remove('hidden');
+            } else {
+              btn.classList.add('border-rose-400', 'bg-rose-950/35');
+              const badge = btn.querySelector('.status-badge');
+              badge.textContent = 'RE-EVALUATE';
+              badge.className = 'status-badge font-mono text-[11px] text-rose-300';
+              feedbackEl.textContent = 'Incorrect · Try Again or View Hint';
+              feedbackEl.className = 'font-mono text-xs text-rose-300';
+            }
+          });
+        });
+      }
+
+      // Initialize all interactive modules
+      generateShocks();
+      updateParamLabels();
+      resizeCanvas();
+      animatePaths();
+      renderBrainTeasers();
+    });
+  </script>
+</body>
+</html>
